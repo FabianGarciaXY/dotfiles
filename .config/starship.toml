@@ -4,6 +4,7 @@ palette = "catppuccin_mocha"
 
 # Inserts a blank line between shell prompts
 add_newline = false
+command_timeout = 3600000
 
 # Disable the package module, hiding it from the prompt completely
 [package]
@@ -16,6 +17,11 @@ format = "[$symbol ]($style)"
 [python]
 disabled = true
 format = "[$symbol ]($style)"
+[aws]
+format = 'on [$symbol($profile )(\($region\) )]($style)'
+style = 'bold blue'
+symbol = '🅰 '
+disabled = true
 
 [battery]
 full_symbol = '🔋 '

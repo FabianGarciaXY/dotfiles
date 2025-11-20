@@ -2,7 +2,7 @@
 local M = {}
 
 -- Load Treesitter configurations
-function M.config() 
+function M.config()
 	local configs = require('config.utils').get_package('nvim-treesitter.configs')
 
 	configs.setup {

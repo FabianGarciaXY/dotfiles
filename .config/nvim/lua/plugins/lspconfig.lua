@@ -12,14 +12,10 @@ if lspconfig then
 				},
 			},
 		},
-		on_attach = function(client, bufnr)
-			print("Lua LS attached!")
+		on_attach = function()
 		end,
 	})
 
 	lspconfig.pyright.setup{}
-	lspconfig.biome.setup{}
-	lspconfig.groovy.setup{}
-
 end
 

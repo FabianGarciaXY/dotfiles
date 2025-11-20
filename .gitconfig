@@ -3,3 +3,15 @@
 # Please adapt and uncomment the following lines:
 	name = theSpidy
 	email = fabyan_0798@@hotmail.com
+[safe]
+	directory = /home/fabyangahezz/code/stuff/rust/_02_guessing_game
+	directory = /home/fabyangahezz/code/stuff/rust
+	directory = /home/fabyangahezz/code/stuff/scala
+	directory = /home/fabyangahezz/code/stuff/flutter
+	directory = /usr/local/share/flutter
+[init]
+	defaultBranch = main
+[url "https://@github.com"]
+	insteadOf = ssh://git@github.com
+[url "https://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@github.com"]
+	insteadOf = ssh://git@github.com

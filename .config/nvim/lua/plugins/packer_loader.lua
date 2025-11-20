@@ -14,7 +14,7 @@ M.validate = function()
 			'--depth',
 			'1',
 			'https://github.com/wbthomason/packer.nvim',
-			packer_path	
+			packer_path
 		})
 
 	    vim.cmd [[packadd packer.nvim]]

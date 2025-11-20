@@ -1,11 +1,5 @@
 # ~/.bashrc: executed by bash(1) for non-login shells.
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
-# for examples
-
-################################## Start Blue Sh ##################################
-[[ $- == *i* ]] && source ~/.local/share/blesh/ble.sh --attach=none
-################################## End Blue Sh ##################################
-
 # If not running interactively, don't do anything
 [ -z "$PS1" ] && return
 
@@ -83,13 +77,18 @@ export PATH=$PATH:/usr/local/share/neovim/bin:/root/.config/go_1_24/bin/:/root/.
 . "$HOME/.cargo/env"
 . "$HOME/.atuin/bin/env"
 
-################### aliases ###################
-# Alias definitions.
-# You may want to put all your additions into a separate file like
-# ~/.bash_aliases, instead of adding them here directly.
-# See /usr/share/doc/bash-doc/examples in the bash-doc package.
+################### Start aliases ###################
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
+fi
+
+# enable color support and add handy aliases
+if [ -x /usr/bin/dircolors ]; then
+    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
+    alias ls='ls --color=auto'
+    alias grep='grep --color=auto'
+    alias fgrep='fgrep --color=auto'
+    alias egrep='egrep --color=auto'
 fi
 
 alias lzd='lazydocker'
@@ -100,62 +99,60 @@ alias workflows="git --git-dir=${WORKSPACE}arkon-workflows/.git --work-tree=${WO
 alias process="git --git-dir=${WORKSPACE}arkon-business_processes/.git --work-tree=${WORKSPACE}arkon-business_processes"
 alias ll='ls -alF'
 alias la='ls -A'
-alias l='ls -CF'
+alias l="eza -l --icons -a"
 alias neovide="/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -Command 'neovide --wsl --neovim-bin /usr/local/share/neovim/bin/nvim'"
-alias min-neovim="/usr/local/share/neovim_11/bin/nvim -u /root/.config/nvim/min-init.vim"
+alias minivim="/usr/local/share/neovim_11/bin/nvim -u /root/.config/nvim/min-init.vim"
+alias nv=neovide
 alias c="clear"
-alias cls="clear"
+alias cls=c
+alias cl=c
+alias fzf="fzf --layout reverse --height 60% --border --preview 'batcat --color=always {}' --bind 'focus:transform-header:file --brief {}'"
+alias ff=fzf
+alias f=fzf
+alias fed="fzf -m --preview='batcat --color=always {}' --bind 'enter:become(nvim {+})'"
+alias fedm="fzf -m --preview='batcat --color=always {}' --bind 'enter:become(/usr/local/share/neovim_11/bin/nvim -u /root/.config/nvim/min-init.vim {+})'"
+alias fedn="fzf -m --preview='batcat --color=always {}' --bind 'enter:become(/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -Command neovide --wsl --neovim-bin /usr/local/share/neovim/bin/nvim {+})'"
+alias zl="zellij"
+alias zls="zellij -s"
+alias gs='git status'
+alias ga='git add'
+alias gp='git push'
+alias gpo='git push origin'
+alias gtd='git tag --delete'
+alias gtdr='git tag --delete origin'
+alias gr='git branch -r'
+alias gplo='git pull origin'
+alias gb='git branch '
+alias gc='git commit'
+alias gd='git diff'
+alias gco='git checkout '
+alias gl='git log'
+alias gr='git remote'
+alias grs='git remote show'
+alias glo='git log --pretty="oneline"'
+alias glol='git log --graph --oneline --decorate'
+##########################################################
 
-# enable color support of ls and also add handy aliases
-if [ -x /usr/bin/dircolors ]; then
-    test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
-    alias ls='ls --color=auto'
-    #alias dir='dir --color=auto'
-    #alias vdir='vdir --color=auto'
+################### Start load configs ###################
+# Fuzzy finder
+[ -f ~/.fzf.bash ] && source ~/.fzf.bash
 
-    alias grep='grep --color=auto'
-    alias fgrep='fgrep --color=auto'
-    alias egrep='egrep --color=auto'
-fi
-
-################### Starship ###################
+# Shell customization (bash, zsh)
 eval "$(starship init bash)"
 
-################### OhMyPosh ###################
-# eval "$(oh-my-posh init bash --config ~/.config/omp/extra_bubbles.omp.json)"
-# eval "$(oh-my-posh init bash --config ~/.config/_shell.omp.json)"
-# eval "$(oh-my-posh init bash --config ~/.config/amro.omp.json)"
-# eval "$(oh-my-posh init bash --config ~/.config/bubbles.omp.json)"
+# Better cd
+eval "$(zoxide init bash)"
 
-################### Atuin ###################
+# History autocompletion
 [[ -f ~/.bash-preexec.sh ]] && source ~/.bash-preexec.sh
 eval "$(atuin init bash)"
 
-ble/util/import/eval-after-load core-complete '
-  ble/array#remove _ble_complete_auto_source atuin-history'
-################### Zoxide ###################
-eval "$(zoxide init bash)"
+# SdkMan 
+# export SDKMAN_DIR="$HOME/.sdkman"
+# [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+# . "$HOME/.local/bin/env"
 
-################### SdkMan ###################
-# THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+# Shell customization (bash)
+# eval "$(oh-my-posh init bash --config ~/.config/omp/extra_bubbles.omp.json)"
+##########################################################
 
-. "$HOME/.local/bin/env"
-
-################################## END LOGS ##################################
-eval "$(mise activate bash)"
-
-# pnpm
-export PNPM_HOME="/root/.local/share/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
-
-################################## Start Blue Sh ##################################
-[[ ! ${BLE_VERSION-} ]] || ble-attach
-################################## End Blue Sh ##################################
-
-bind 'TAB:menu-complete'

@@ -7,7 +7,8 @@ if mason and mason_lspconfig then
 	mason.setup()
 
 	mason_lspconfig.setup({
-		ensure_installed = { 'lua_ls', 'pyright', 'npm-groovy-lint' },
+		ensure_installed = { 'lua_ls', 'pyright', 'rust_analyzer' },
 		automatic_installation = true ,
 	})
+
 end

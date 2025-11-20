@@ -9,7 +9,7 @@
 **Some other tools**:
   - Atuin... promts history 
   - fish... Shell highligting
-  - Fzf... Fuzzy finder
+  - Fzf... Fuzzy finder https://github.com/junegunn/fzf
   - Hilbish... Shell in lua
   - lazydocker... Docker TUI manager
   - Neofetch... Get system info
@@ -25,6 +25,15 @@
   - Alacritty... Terminal emulator
   - GlazeWM(and Zebar)... Windows (in Windows OS) manager
   - Neovide... Gui for neovim
+  - Clipboard... https://github.com/Slackadays/Clipboard
+  - UV... Python package manager https://docs.astral.sh/uv/
+  - Ble Sh... Bash autocompletions https://github.com/akinomyoga/ble.sh
+  - Glow... Markdown terminal viewer https://github.com/charmbracelet/glow
+  - Bat... A better cat https://github.com/sharkdp/bat
+  - jqp... jq playground https://github.com/noahgorstein/jqp
+  - fx... Json viewer https://fx.wtf/getting-started 
+  - zoxide... Better cd https://github.com/ajeetdsouza/zoxide
+  - eza... A better ls https://github.com/eza-community/eza
 
 ---
 

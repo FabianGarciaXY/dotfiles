@@ -49,7 +49,7 @@ for i = 1, #keys do
 
 	map(
 		'n',
-		string.format('<C-%s>', key),
+		string.format('<C-A-%s>', key),
 		function () bmui.nav_file(i) end,
 		opts
 	)
